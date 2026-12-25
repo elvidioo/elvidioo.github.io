@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte de Bonne Année 2027</title>
+<meta name="description" content="Créez une carte de Bonne Année 2027 à votre prénom et partagez-la.">
+<!-- AdSense : après approbation, collez ici le script fourni par Google -->
+<style>
+body{margin:0;background:#1b1248;color:#fff;font-family:Georgia,serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:420px;margin:auto;padding:24px 18px}
+h1{font-size:2.3rem;margin:8px 0;color:#ffd35c}
+.an{font-size:6rem;font-weight:bold;line-height:1;color:#ff6f91;margin:8px 0}
+#de{font-size:1.8rem;margin:16px 0 0;overflow-wrap:anywhere}
+p{line-height:1.6;font-size:1.1rem}
+input,button{box-sizing:border-box;width:100%;padding:14px;border-radius:10px;border:0;font-size:1rem;margin-top:10px}
+button{background:#ffd35c;color:#1b1248;font-weight:bold}
+#ouvrir{position:fixed;inset:0;z-index:5;background:#1b1248;color:#ffd35c;font:bold 1.6rem Georgia,serif;margin:0;border-radius:0;padding:24px}
+#son,#autre{background:transparent;color:#fff;border:1px solid #fff}
+.pub{min-height:100px;margin:40px 0}
+i{position:fixed;top:-12px;width:8px;height:12px;animation:t linear infinite}
+@keyframes t{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){i{display:none}}
+body{background:#fffaf0;color:#2b1a5e}
+main{padding-bottom:130px}
+[hidden]{display:none!important}
+#ouvrir{display:flex;padding:0;background:#6b3f1d}
+.porte{flex:1;margin:6px;border:14px solid #b9783f;background:linear-gradient(#cfe6e4,#9fc4c2)}
+#ouvrir b{position:absolute;top:18%;left:0;right:0;display:flex;flex-direction:column;color:#d60030;font-size:2rem;text-shadow:0 0 6px #fff}
+.g{font-size:6rem;animation:saut 1s infinite alternate}
+#de{font-size:2.2rem;font-weight:bold;color:#7b2ff7;text-transform:uppercase}
+h1{color:#e8710a;font-size:1.6rem}
+.titre{font-size:4.2rem;font-weight:bold;line-height:1.05;color:#d60030;text-shadow:3px 3px 0 #ffd35c,6px 6px 0 #0a8f3c}
+.an{color:#0a8f3c}
+.amis{font-size:4.5rem;display:flex;justify-content:space-around}
+.amis span{animation:saut .8s infinite alternate}
+.amis span:nth-child(2){animation-delay:.4s}
+@keyframes saut{to{transform:translateY(-14px) rotate(8deg)}}
+#sign{font-size:1.6rem;font-style:italic;color:#d60030}
+#son,#autre{color:#2b1a5e;border-color:#2b1a5e}
+#barre{position:fixed;z-index:2;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#fffaf0ee}
+#barre *{margin:0}
+#nom{border:3px solid #d60030}
+#voir{width:auto;background:#0a8f3c;color:#fff}
+#go{background:#0a8f3c;color:#fff;border-radius:40px}
+i{width:auto;height:auto;background:none!important;font-style:normal;z-index:1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.amis span,.g{animation:none}}
+</style>
+</head>
+<body>
+<button id="ouvrir" aria-label="Ouvrir la surprise"><span class="porte"></span><span class="porte"></span><b><span>Touche ça</span><span>👇</span><span class="g">🎁</span></b></button>
+<main>
+  <div id="de"></div>
+  <h1>vous souhaite</h1>
+  <div class="titre">Bonne<br>Année</div>
+  <div class="an">2027</div>
+  <div class="amis" aria-hidden="true"><span>🥳</span><span>🎆</span><span>🥂</span></div>
+  <p>✨ Que 2027 t’apporte la santé, la paix et la joie.<br>🎁 Que tes vœux deviennent réalité !</p>
+  <div id="sign"></div>
+  <button id="son">Couper la musique</button>
+
+  <div class="pub"><!-- Bloc AdSense 1 --></div>
+
+  <button id="autre" hidden>Partager ailleurs</button>
+
+  <div class="pub"><!-- Bloc AdSense 2 --></div>
+  <p><small>Ce site peut afficher des publicités.</small></p>
+<p><a href="a-propos.html">À propos</a> · <a href="contact.html">Contact</a> · <a href="confidentialite.html">Confidentialité</a></p>
+</main>
+<div id="barre">
+  <input id="nom" maxlength="30" placeholder="👉 Entre ton prénom ici" aria-label="Ton prénom">
+  <button id="voir">VOIR</button>
+  <button id="go" hidden>👉 Partager avec des amis 👈</button>
+</div>
+<script>
+var n=(new URLSearchParams(location.search).get('n')||'').slice(0,30);
+document.getElementById('de').textContent=n||'Ton ami';
+document.getElementById('sign').textContent=n?'🎉 '+n+' 🎉':'';
+function $(id){return document.getElementById(id)}
+$('voir').onclick=function(){
+  var v=$('nom').value.trim();if(!v){$('nom').focus();return}
+  $('de').textContent=v;$('sign').textContent='🎉 '+v+' 🎉';
+  $('nom').hidden=this.hidden=true;$('go').hidden=$('autre').hidden=false;scrollTo(0,0);
+};
+function carte(){
+  var v=$('nom').value.trim();
+  if(!v){$('nom').focus();return null}
+  return {texte:v+' t’a envoyé ses vœux 🎉 Ouvre, puis crée les tiens !',lien:location.origin+location.pathname+'?n='+encodeURIComponent(v)};
+}
+function whatsapp(d){location.href='https://wa.me/?text='+encodeURIComponent(d.texte+' '+d.lien)}
+$('go').onclick=function(){var d=carte();if(d)whatsapp(d)};
+$('autre').onclick=function(){
+  var d=carte();if(!d)return;
+  if(navigator.share)navigator.share({text:d.texte,url:d.lien}).catch(function(){});
+  else whatsapp(d);
+};
+/* Air traditionnel « Auld Lang Syne » (domaine public) : [fréquence, temps] */
+var air=[[392,1],[523,1.5],[523,.5],[523,1],[659,1],[587,1.5],[523,.5],[587,1],[659,1],[523,1.5],[523,.5],[659,1],[784,1],[880,3],[880,1],[784,1.5],[659,.5],[659,1],[523,1],[587,1.5],[523,.5],[587,1],[659,1],[523,1.5],[440,.5],[440,1],[392,1],[523,3]];
+var audio,boucle;
+function jouer(){
+  var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  audio=new A();var t=audio.currentTime+.1;
+  air.forEach(function(x){
+    var o=audio.createOscillator(),g=audio.createGain(),d=x[1]*.5;
+    o.type='triangle';o.frequency.value=x[0];
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.2,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d);t+=d;
+  });
+  boucle=setTimeout(function(){audio.close();jouer()},(t-audio.currentTime+1)*1000);
+}
+$('ouvrir').onclick=function(){this.remove();jouer()};
+$('son').onclick=function(){
+  if(audio){clearTimeout(boucle);audio.close();audio=null;this.textContent='Remettre la musique'}
+  else{jouer();this.textContent='Couper la musique'}
+};
+var c=['#ffd35c','#ff6f91','#5ce1e6','#fff'];
+for(var k=0;k<30;k++){
+  var e=document.createElement('i');e.textContent=['🎉','⭐','🎊','✨','🎈'][k%5];
+  e.style.cssText='left:'+Math.random()*100+'%;background:'+c[k%4]+';animation-duration:'+(4+Math.random()*5)+'s;animation-delay:-'+Math.random()*8+'s';
+  document.body.appendChild(e);
+}
+</script>
+</body>
+</html>
