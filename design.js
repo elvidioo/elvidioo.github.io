@@ -7,6 +7,7 @@ f.href='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&famil
 document.head.appendChild(f);
 var css=document.createElement('style');
 css.textContent=[
+'#ouvrir{visibility:visible!important}',
 'body{background:linear-gradient(#080E2A,#14265A 55%,#2a1a5e) fixed;color:#fff;font-family:Poppins,sans-serif}',
 'main{padding-bottom:30px;animation:apparait 1s}h1,h2,.titre,#de,#sign{font-family:"Playfair Display",serif}',
 '#de{color:#FF6B9A}h1{color:#fff;letter-spacing:3px;text-transform:uppercase;font-size:1.2rem}',
@@ -53,6 +54,12 @@ if(porte){
     setTimeout(function(){porte.remove()},1200);
   };
 }
+var nom=(new URLSearchParams(location.search).get('n')||'').trim().slice(0,30);
+if(nom){$('de').textContent=nom;$('sign').textContent='🎉 '+nom+' 🎉'}
+$('voir').addEventListener('click',function(){
+  var v=$('nom').value.trim();
+  if(v)history.replaceState(null,'','?n='+encodeURIComponent(v));
+});
 var couleurs=['#FFD166','#FF6B9A','#8257E5','#FFFFFF'];
 setInterval(function(){
   if(document.hidden)return;
