@@ -8,6 +8,15 @@
 <meta name="description" content="Créez une carte de Bonne Année 2027 à votre prénom et partagez-la.">
 
 <style>
+  <script>window.goatcounter={path:function(){return location.pathname}};</script>
+<script data-goatcounter="https://TONCODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener('click',function(e){
+  var champ=document.getElementById('nom');
+  if(['go','autre','envoyerVoeu'].indexOf(e.target.id)>-1&&champ.value.trim()&&window.goatcounter.count)
+    window.goatcounter.count({path:'partage',event:true});
+});
+</script>
 body{margin:0;background:#1b1248;color:#fff;font-family:Georgia,serif;text-align:center;overflow-x:hidden}
 main{position:relative;z-index:1;max-width:420px;margin:auto;padding:24px 18px}
 h1{font-size:2.3rem;margin:8px 0;color:#ffd35c}
